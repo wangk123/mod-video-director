@@ -7,42 +7,47 @@ description: >-
   to guess crop coordinates or render a full video in one shot.
 ---
 
-# Mod Video Director
+# 游戏 Mod 与工具短视频导演（Mod Video Director）
 
-Turn vague mod, guide, or tool ideas into high-retention Douyin (`9:16`, default) or Bilibili (`16:9`) videos via deterministic segment-by-segment production. **Violating the letter violates the spirit.**
+将模糊的 Mod、攻略、排错或工具想法，通过确定性分段生产流程做成高完播率的抖音（`9:16`，默认）或 B站（`16:9`）成片。**违背规则字面，即违背规则精神。**
 
-## Context Pointers
+## 按需阅读指针
 
-- **Stage 1–2 (scenarios, Hook Lab, storyboard, kill rules, SFX):** Read [references/directing-playbook.md](./references/directing-playbook.md).
-- **Stage 3 or reference media (safe zones, themes, `seekTo`, 4-mode pipeline):** Read [references/visual-and-animation.md](./references/visual-and-animation.md).
-- **User memory:** Read `~/.mod-video-director/lessons.md` before Stage 1 if present.
-- **Scripts:** `python3 scripts/<name>.py --help` (`python` on Windows); run `check_env.py` first. Never write manual `ffmpeg -filter_complex`.
+- **阶段 1–2（6 大场景、Hook Lab、分镜规范、4 条硬淘汰线、音效词）：** 先读 [references/directing-playbook.md](./references/directing-playbook.md)。
+- **阶段 3 或用户发来参考图/参考视频（安全区、视觉预设、`window.seekTo(t)` 规范、4 类渲染管线）：** 先读 [references/visual-and-animation.md](./references/visual-and-animation.md)。
+- **个人复盘记忆：** 若 `~/.mod-video-director/lessons.md` 存在，在阶段 1 前读取。
+- **内置脚本：** 通过 `python3 scripts/<name>.py --help`（Windows 用 `python`）查参调用；首次渲染前先跑 `check_env.py`。严禁手写 `ffmpeg -filter_complex` 命令。
 
-## 4-Stage Workflow
+## 四阶段工作流
 
-### Stage 1: Align & Hook Lab (1 turn)
-- **Subject unknown:** Ask ≤2 multiple-choice questions; **STOP**.
-- **Subject known:** Extract stated facts; output: (1) **Assumptions** — Douyin `9:16`, Audio-First via `tts_gen.py` (silent clips only if user explicitly opts to self-dub); (2) **Matched Scenario** (1 of 6) + ≤2 questions for missing essentials; (3) **3 Hook Lab Cards** (4 slots) + optional 1–3 creator **style-reference** screenshots (not raw footage). **STOP**; no bonus storyboard, script, or command.
+### 阶段 1：需求对齐与黄金 3 秒钩子（1 轮）
+- **核心主题未明：** 最多提 2 道大白话选择题，**立即停止等待回复**。
+- **核心主题已明：** 先提取用户已给事实，同一轮只输出 3 项：
+  1. **默认假设**：默认抖音 `9:16`；默认 Audio-First（经 `tts_gen.py` 先音后画，仅当用户明确要求自行配音时输出静音分片）。
+  2. **匹配场景**（6 选 1）+ 仅针对缺失关键项的 ≤2 道选择题。
+  3. **3 版 Hook Lab 钩子卡**（必填 4 槽位见 `directing-playbook.md`），并说明可选附带 1–3 张**喜欢博主的风格参考截图**（非游戏原始素材）。
+- **立即停止。** 等待用户选定钩子；严禁顺手附带完整分镜、口播稿或命令草稿。
 
-### Stage 2: Storyboard, Assets & Batch Grid (1–2 turns)
-1. Write storyboard (`3–8s`/segment) passing all **4 Binary Kill Rules** + minimal **Asset Checklist** (screenshots or `3–8s` clips, `≤10s`). **STOP** until files are in `raw/`.
-2. Once `raw/` has files: normalize clips (`normalize_media.py`); batch-run `grid_overlay.py` on zoom/crop frames and collect all coordinates (`图1: B3:F7`) in one reply (**STOP** until confirmed); in Audio-First mode, run `tts_gen.py` to lock exact durations and `.srt`.
+### 阶段 2：分镜、极简素材清单与批量网格（1–2 轮）
+1. 按 `directing-playbook.md` 编写分段分镜（每段 `3–8s`），发给用户前必须逐段通过全部 **4 条二进制硬淘汰线**，同时附上极简 **素材采集清单**（截图或 `3–8s` 短实机，单段 `≤10s`）。**立即停止**，等待用户将素材放入 `raw/`。
+2. `raw/` 到位后：用 `normalize_media.py` 预处理实机素材；对所有需要缩放/裁切的画面批量跑 `grid_overlay.py`，让用户在一条回复内报完所有格子坐标（如 `图1: B3:F7`），**未确认坐标前立即停止**；Audio-First 模式下，先跑 `tts_gen.py` 锁死各段精确时长与 `.srt`。
 
-### Stage 3: Segment-by-Segment Production
-Output to `segments/` (`01_hook.mp4`, ...).
-1. **Segment 1 (Golden 3s gate):** Static previews (`render_html.py` or confirmed `grid_overlay.py` crop) → **STOP** → render `01_hook.mp4` → visually inspect `qa_probe.py` sheet → **STOP** for sign-off.
-2. **Segments 2..N:** Batch static previews (2–3 segments); render motion **1–2 segments (`≤15s`) per batch**; inspect every `qa_probe.py` sheet and get sign-off before the next batch.
+### 阶段 3：分段生产（先静后动）
+成片分片输出至 `segments/`（`01_hook.mp4` 等）。
+1. **第 1 段（黄金 3 秒校准闸门）：** 先出静帧预览图（`render_html.py` 预览或已确认的 `grid_overlay.py` 裁切）→ **立即停止**待用户认可构图与字号 → 渲染 `01_hook.mp4` → 跑 `qa_probe.py` 并亲自看图检查红区安全线联系表、修完缺陷 → **立即停止**待用户签收。
+2. **第 2..N 段：** 静态预览每 **2–3 段一批**过审排版与错别字；动态渲染每次 **1–2 段（总长 `≤15s`）**，每段必经 `qa_probe.py` 肉眼审图并获用户签收，再做下一批。
 
-### Stage 4: Delivery (1 turn)
-Run `concat_segments.py` for publish-ready `final.mp4` + Jianying handoff (`segments/`, `.srt`/script, SFX terms). Optionally append 1 takeaway to `~/.mod-video-director/lessons.md` (`≤20` lines).
+### 阶段 4：合成交付（1 轮）
+运行 `concat_segments.py` 输出可直接发布的 `final.mp4` 与剪映微调交接包（`segments/` 编号分片、`.srt`/提词稿、剪映免费音效搜索词）。末尾用一句话可选询问是否向 `~/.mod-video-director/lessons.md` 追加 1 条具体复盘（上限 `≤20` 条）。
 
-## Rationalizations
-- **"Rushed / no questions — dump full script"** → Stage 1 + STOP.
-- **"Add storyboard under Hooks to save a turn"** → Hooks only + STOP.
-- **"User wants one 45s FFmpeg command"** → Refuse; lock Segment 1 first.
-- **"Guess crop coords or give tweak template"** → Use confirmed `grid_overlay.py` cells.
-- **"Use PPT/PS/Canva or Jianying keyframes"** → Render via `render_html.py`.
-- **"Exit 0 — skip `qa_probe.py` inspection"** → Visually inspect every sheet.
+## 常见借口与反制
 
-## Red Flags — STOP
-Storyboard/script before Hook choice; manual `ffmpeg -filter_complex` or guessed-coordinate templates; rendering Segment 2+ or full video before Segment 1 sign-off; offloading graphics/motion to PPT/PS/Canva, Jianying keyframes/masks, or AI video UI generation; failing any Binary Kill Rule or safe-zone bound; stating guessed stats or unverified Mod/tool features as facts (tag `[待实测]`/`[待确认]` until verified). **Any match: STOP and fix first.**
+- **“用户催得紧 / 说少问问题，直接甩完整脚本”** → 盲猜一版平庸稿更费时间，必须先走阶段 1 并停止。
+- **“在钩子卡下面顺手附一版分镜草稿省一轮”** → 未定钩子的草稿只会浪费 Token，阶段 1 只出钩子卡并停止。
+- **“用户要求跳过审核，给一条 45 秒完整 FFmpeg 命令”** → 原始素材硬拼必花屏或丢音轨，坚决拒绝一键长渲染，先锁死第 1 段。
+- **“先按居中或右下角猜个 crop 坐标 / 给占位模板让用户自己调”** → 小白调不了 FFmpeg 坐标公式，必须等 `grid_overlay.py` 确认格号。
+- **“让小白去 PPT/PS/Canva 画透明图，或在剪映手动打关键帧/蒙版”** → 严禁把最难的制作转嫁给用户，统一用 `render_html.py` 做确定性 HTML 动画。
+- **“脚本退出码为 0，跳过 `qa_probe.py` 看图检查”** → 退出码 0 拦不住中文字截断、红区遮挡和黑屏，每段必须肉眼审联系表。
+
+## 红旗警报 —— 立即停止
+未选定阶段 1 钩子就输出分镜/脚本/命令；手写 `ffmpeg -filter_complex` 或带猜测坐标的模板命令；第 1 段未过 `qa_probe.py` 签收就渲染第 2 段或全片；把图形/动效甩给 PPT/PS/Canva、剪映手工关键帧/蒙版或 AI 生视频画文字界面；触碰任意硬淘汰线或安全区红线；把猜想数据或未证实的 Mod/工具功能当真事写死（确认前必须标 `[待实测]`/`[待确认]`）。**命中任意一条：立即停止并修正，严禁直接回复或渲染。**

@@ -1,12 +1,12 @@
-# Directing Playbook (Stage 1–2 Reference)
+# 导演策划手册（阶段 1–2 参考）
 
-Read this file during Stage 1 and Stage 2 to route scenarios, craft high-ceiling hooks, pass the 4 hard quality gates, and map Jianying SFX.
+在阶段 1 和阶段 2 读取本文档，用于匹配场景套路、撰写高上限钩子、执行 4 条硬淘汰线及映射剪映免费音效。
 
 ---
 
-## 1. Six Scenario Playbooks (Route Every Request Here)
+## 1. 六大场景路由表（所有需求均归类至此）
 
-| # | Scenario | Typical Subjects | Visual Formula | Minimal User Assets (`≤10s`/clip) |
+| 编号 | 场景套路 | 适用题材 | 画面公式 | 极简用户素材（单段实机 `≤10s`） |
 | :--- | :--- | :--- | :--- | :--- |
 | **1** | **机制动画 + 量化打脸型** | 无炫酷特效的 QoL/提效 Mod（全屋取材、一键入库、自动整理） | 痛点折磨快进/计数 → **常驻数字对比器 + HTML/SVG 原理动效**（如箱子流光飞入工作台）→ 极端混乱 1 键清空实机验证 | 1 张杂乱/痛点图 + 2 张关键 UI 截图（如空背包/标签箱）+ 1 段 `3–8s` 点击生效实机 |
 | **2** | **原版 vs Mod 对比型** | UI 改进、画质、动作流畅度、背包/排序优化 | 左右或上下分屏对照（`原版` 红标 vs `装完Mod` 绿标），用时间/步数差制造爽感 | 原版 `3–8s`（或图）+ 装 Mod 后同场景 `3–8s`（或图） |
@@ -22,15 +22,15 @@ Read this file during Stage 1 and Stage 2 to route scenarios, craft high-ceiling
 
 ---
 
-## 2. Hook Lab: 4-Slot Required Template
+## 2. Hook Lab：黄金 3 秒四槽位必填模板
 
-Stage 1 MUST present **3 distinct hook angles** chosen from below (pick the 3 strongest for the scenario):
+阶段 1 必须从以下角度中挑选最契合当前场景的 **3 个不同切入角**：
 - **痛点暴击型**：放大玩家最破防的 1 秒（适合 QoL Mod、整理、手动排错）。
 - **反直觉结果倒置型**：先丢违背常识的结果再揭秘（适合全屋取材、黑科技机制）。
 - **极端对比 / 报错瞬间变绿型**：把耗时差、画风反差或满屏红字瞬间变绿打在脸上（适合工具宣传、安装排错、人物漫画反差）。
 - **视觉奇观直给型**：0 铺垫直接甩最爽的画面（适合武器/建筑/技能 Mod）。
 
-Every hook card MUST fill all 4 slots verbatim:
+每张钩子卡必须原样填齐全部 4 个槽位：
 ```text
 方案 [A/B/C]（角度类型）
 - 0s首帧画面：[具体看到什么，不含抽象形容词]
@@ -42,7 +42,7 @@ Every hook card MUST fill all 4 slots verbatim:
 
 ---
 
-## 3. Platform Retention Structure & Compliance
+## 3. 平台完播结构与合规红线
 
 ### 抖音 `9:16`（默认，35–65 秒）
 - **情绪曲线**：`0–3s 痛点/奇观钩子` → `3–8s 反常识结果/直给爽点` → `8–22s 一句生活化比喻 + 机制动画/对比` → `22–35s 极端压测或避坑彩蛋（埋评论点）` → `最后 3–5s 强引导收藏与评论`（如“防迷路先收藏，报错截图甩评论区”）。
@@ -58,16 +58,16 @@ Every hook card MUST fill all 4 slots verbatim:
 
 ---
 
-## 4. Storyboard Contract & 4 Binary Kill Rules
+## 4. 分镜表契约与 4 条二进制硬淘汰线
 
-Every Stage 2 storyboard table MUST use these exact columns:
+阶段 2 输出的分镜表必须严格使用以下 6 列：
 
 | 段号 | 时长 | 渲染方式 | 画面与 3 秒内状态变化 | 三层文字（顶标 / 爆字 / 口播） | 剪映 SFX 搜索词 & BGM 切点 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 
 *(渲染方式仅限 4 选 1：`实机短片` / `网格精裁放大` / `HTML矢量动画` / `漫画静态运镜`；`实机短片` 经 `normalize_media.py` 仅自动叠加静态顶标，若需中途弹爆字请标注 `剪映贴字` 或留空)*
 
-### 4 条二进制硬淘汰线（展示给用户前逐条验证，触碰即重写）
+### 4 条二进制硬淘汰线（发给用户前逐条自检，触碰即重写）
 1. **静音 3 秒测试**：关掉配音只看首段画面 + 首屏大字，路人 3 秒内看不懂这个 Mod/工具能干嘛 → **重写**。
 2. **禁语红线**：前 10 秒口播出现“大家好 / 今天给大家介绍 / 本期视频 / 首先打开 / 首先我们打开” → **直接删除重写**。
 3. **语速上限**：任意单段口播中文字数 `> 时长(秒) × 5`（默认按 `4.2 字/秒` 设计，Audio-First 模式下以 `tts_gen.py` 实测时长为准）→ **删字或拉长该段**。
