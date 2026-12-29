@@ -120,7 +120,7 @@ Every storyboard segment maps cleanly to one deterministic script path (all outp
     <div id="counter">原版翻箱: 0 次</div>
   </div>
   <script>
-    window.__DURATION__ = 3.2; // Match tts_gen.py segment duration + 0.2s
+    window.__DURATION__ = 3.2; // Match exact tts_gen.py segment duration
     const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
     const easeOut = p => 1 - Math.pow(1 - clamp(p), 3);
     window.seekTo = function (t) {

@@ -7,7 +7,9 @@
 ### 1. 克隆仓库并挂载 Skill
 
 ```bash
+# 首次克隆私有仓库按弹窗登录 GitHub 账号即可
 git clone https://github.com/wangk123/mod-video-director.git
+cd mod-video-director
 ```
 
 将 `skills/mod-video-director` 目录复制（或软链接）到你使用的 AI 客户端技能目录：
@@ -18,7 +20,11 @@ git clone https://github.com/wangk123/mod-video-director.git
 | **Codex / 通用** | `%USERPROFILE%\.agents\skills\mod-video-director` | `~/.agents/skills/mod-video-director` |
 | **Antigravity** | `%USERPROFILE%\.gemini\config\skills\mod-video-director` | `~/.gemini/config/skills/mod-video-director` |
 
-> Windows PowerShell 同步更新（在仓库根目录执行）：`git pull` 后重新同步到技能目录，或用 `New-Item -ItemType Junction -Path "$env:USERPROFILE\.agents\skills\mod-video-director" -Target "$PWD\skills\mod-video-director"` 创建目录联接，以后只需 `git pull` 即自动更新。
+> Windows PowerShell 一键联接（在 `mod-video-director` 仓库根目录执行，按上表将 `.agents\skills` 替换为你的客户端目录；以后只需 `git pull` 即自动更新）：
+> ```powershell
+> New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills" | Out-Null
+> New-Item -ItemType Junction -Path "$env:USERPROFILE\.agents\skills\mod-video-director" -Target "$PWD\skills\mod-video-director"
+> ```
 
 ### 2. 安装轻量依赖并体检
 
@@ -31,7 +37,8 @@ winget install Gyan.FFmpeg
 # 安装 Python 依赖（edge-tts 仅在启用免费自动配音时需要）
 pip install pillow playwright edge-tts
 
-# 运行环境体检
+# 重启终端后重新进入仓库目录，运行环境体检
+cd mod-video-director
 python skills/mod-video-director/scripts/check_env.py
 ```
 
